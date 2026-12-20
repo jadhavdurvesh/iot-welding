@@ -1,0 +1,76 @@
+name: Build FSW Monitor
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.cs'
+      - '**/*.xaml'
+      - '**/*.csproj'
+      - '**/*.zip'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.cs'
+      - '**/*.xaml'
+      - '**/*.csproj'
+      - '**/*.zip'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows x64
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Extract uploaded source archives and locate project
+        id: locate
+        shell: pwsh
+        run: |
+          $archives = Get-ChildItem -Path $env:GITHUB_WORKSPACE -Recurse -File -Filter '*.zip' |
+            Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' }
+
+          foreach ($archive in $archives) {
+            $destination = Join-Path $env:RUNNER_TEMP ("fsw-source-" + [guid]::NewGuid().ToString('N'))
+            Expand-Archive -LiteralPath $archive.FullName -DestinationPath $destination -Force
+            Write-Host "Extracted $($archive.Name) to $destination"
+          }
+
+          $project = Get-ChildItem -Path $env:GITHUB_WORKSPACE, $env:RUNNER_TEMP -Recurse -File -Filter 'FswMonitor.csproj' -ErrorAction SilentlyContinue |
+            Select-Object -First 1
+
+          if (-not $project) {
+            throw "FswMonitor.csproj was not found. Upload FSW-Monitor-reconstructed-source.zip (or the extracted project files) to the repository, then push again."
+          }
+
+          "project=$($project.FullName)" >> $env:GITHUB_OUTPUT
+          Write-Host "Building project: $($project.FullName)"
+
+      - name: Restore dependencies
+        shell: pwsh
+        run: dotnet restore "${{ steps.locate.outputs.project }}"
+
+      - name: Build application
+        shell: pwsh
+        run: dotnet build "${{ steps.locate.outputs.project }}" --configuration Release --no-restore -p:Platform=x64
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: FSW-Monitor-Windows-x64
+          path: |
+            **/bin/x64/Release/**
+            !**/*.pdb
+          if-no-files-found: warn
+          retention-days: 14
