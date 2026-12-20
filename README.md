@@ -2,13 +2,15 @@
 
 Native Windows monitoring application for a Friction Stir Welding (FSW) system.
 
-## Current project
+## Project source
 
-This repository contains the reconstructed WinUI 3 / C# application source, including the application shell, BLE and telemetry infrastructure, charts, calibration, session storage, analysis, and reconstructed Live, Graphs, Analysis, Calibration, and Sessions views.
+The reconstructed WinUI 3 / C# project is packaged as `FSW-Monitor-reconstructed-source.zip`. Upload that ZIP to the repository root (or upload the extracted project files) and push to `main`. The Windows workflow automatically extracts ZIP archives and locates `FswMonitor.csproj`.
 
-## Build on Windows
+The reconstructed source includes the app shell, BLE and telemetry infrastructure, charts, calibration, session storage, analysis, and the Live, Graphs, Analysis, Calibration, and Sessions views.
 
-Requirements: Windows 10/11, .NET 8 SDK, and the Windows App SDK prerequisites for WinUI 3.
+## Build locally on Windows
+
+Requirements: Windows 10/11, .NET 8 SDK, and Windows App SDK prerequisites for WinUI 3.
 
 ```powershell
 dotnet restore FswMonitor.csproj
@@ -17,8 +19,8 @@ dotnet build FswMonitor.csproj -c Release -p:Platform=x64
 
 ## UI direction
 
-The interface uses a restrained native Windows design with Mica materials, a compact navigation rail, clear typography, neutral surfaces, and focused data visualizations. The intent is premium and minimal, inspired by Apple's visual restraint while remaining a native WinUI application.
+The current reconstruction is a native WinUI 3 interface with a restrained, premium direction: Mica materials, compact navigation, clear typography, neutral surfaces, and focused data visualizations. It aims for Apple's visual restraint without copying macOS or using a generic AI-dashboard aesthetic. The reconstructed views are functional foundations; their final visual polish still needs review in a running Windows build.
 
 ## Build status
 
-GitHub Actions builds the Windows x64 application on pushes and pull requests. The first CI run will validate the reconstructed source. The project has not yet been confirmed to compile locally in this environment.
+The GitHub Actions workflow is committed and ready. The application source archive still needs to be uploaded to this repository before the first successful CI build. The project has not yet been confirmed to compile in this environment.
