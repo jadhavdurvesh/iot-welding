@@ -19,8 +19,8 @@ dotnet build FswMonitor.csproj -c Release -p:Platform=x64
 
 ## UI direction
 
-The current reconstruction is a native WinUI 3 interface with a restrained, premium direction: Mica materials, compact navigation, clear typography, neutral surfaces, and focused data visualizations. It aims for Apple's visual restraint without copying macOS or using a generic AI-dashboard aesthetic. The reconstructed views are functional foundations; their final visual polish still needs review in a running Windows build.
+The app is native WinUI 3. Its current foundation uses restrained typography, neutral system surfaces, compact navigation, rounded metric cards, and focused data visualizations. The intended direction is premium and minimal, inspired by Apple's visual restraint without copying macOS or using a generic AI-dashboard aesthetic. The reconstructed views are functional foundations; a final visual-polish pass still needs review in a running Windows build.
 
 ## Build status
 
-The GitHub Actions workflow is committed and ready. The application source archive still needs to be uploaded to this repository before the first successful CI build. The project has not yet been confirmed to compile in this environment.
+The GitHub Actions workflow is committed and ready. The application source archive still needs to be uploaded to this repository before the first CI build can compile it. The project has not yet been confirmed to compile in this environment.
